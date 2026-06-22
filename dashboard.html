@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Car Data Visualisation</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #0a0a0a; color: white; padding: 30px; }
+    h1 { text-align: center; font-size: 30px; color: #f97316; margin-bottom: 6px; }
+    p.sub { text-align: center; color: #6b7280; margin-bottom: 30px; font-size: 14px; }
+
+    .cards { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 30px; }
+    .card { background: #1a1a1a; border: 1px solid #f97316; border-radius: 12px; padding: 18px 28px; text-align: center; min-width: 140px; }
+    .card h2 { font-size: 28px; color: #f97316; }
+    .card p { color: #9ca3af; font-size: 13px; margin-top: 4px; }
+
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+    .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+    .chart-box { background: #1a1a1a; border: 1px solid #2d2d2d; border-radius: 12px; padding: 20px; }
+    .chart-box h3 { color: #f97316; font-size: 14px; margin-bottom: 14px; }
+    .chart-box img { width: 100%; border-radius: 8px; }
+
+    table { width: 100%; background: #1a1a1a; border-radius: 12px; border-collapse: collapse; overflow: hidden; }
+    th { background: #f97316; color: white; padding: 12px 16px; text-align: left; font-size: 13px; }
+    td { padding: 10px 16px; font-size: 13px; color: #e5e7eb; border-bottom: 1px solid #2d2d2d; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #2d2d2d; }
+    .badge { padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+    .diesel   { background: #fef3c7; color: #92400e; }
+    .petrol   { background: #dcfce7; color: #14532d; }
+    .electric { background: #dbeafe; color: #1e40af; }
+
+    .footer { text-align: center; color: #4b5563; font-size: 12px; margin-top: 24px; }
+  </style>
+</head>
+<body>
+
+  <h1>🚗 Car Data Visualisation Dashboard</h1>
+  <p class="sub">Big Data Internship Project 2 — Aayush | Matplotlib + Seaborn + Pandas</p>
+
+  <!-- Stats Cards -->
+  <div class="cards">
+    <div class="card"><h2>12</h2><p>Total Cars</p></div>
+    <div class="card"><h2>₹26.4L</h2><p>Avg Price</p></div>
+    <div class="card"><h2>₹60L</h2><p>Most Expensive</p></div>
+    <div class="card"><h2>5</h2><p>Cities</p></div>
+    <div class="card"><h2>3</h2><p>Fuel Types</p></div>
+  </div>
+
+  <!-- Top 2 charts -->
+  <div class="grid2">
+    <div class="chart-box">
+      <h3>📊 Brand-wise Average Price</h3>
+      <img src="charts/brand_price.png" alt="Brand Price Chart">
+    </div>
+    <div class="chart-box">
+      <h3>🥧 Fuel Type Distribution</h3>
+      <img src="charts/fuel_distribution.png" alt="Fuel Distribution">
+    </div>
+  </div>
+
+  <!-- Bottom 3 charts -->
+  <div class="grid3">
+    <div class="chart-box">
+      <h3>🏙️ City-wise Car Count</h3>
+      <img src="charts/city_count.png" alt="City Count">
+    </div>
+    <div class="chart-box">
+      <h3>📈 Price vs Mileage</h3>
+      <img src="charts/price_vs_mileage.png" alt="Price vs Mileage">
+    </div>
+    <div class="chart-box">
+      <h3>📅 Year-wise Avg Price</h3>
+      <img src="charts/year_price.png" alt="Year Price">
+    </div>
+  </div>
+
+  <!-- Table -->
+  <table>
+    <thead>
+      <tr><th>Brand</th><th>Model</th><th>Price</th><th>Year</th><th>City</th><th>Mileage</th><th>Fuel</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Audi</td><td>Q5</td><td>₹60,00,000</td><td>2022</td><td>Bangalore</td><td>10 km/l</td><td><span class="badge diesel">Diesel</span></td></tr>
+      <tr><td>BMW</td><td>3 Series</td><td>₹45,00,000</td><td>2023</td><td>Mumbai</td><td>12 km/l</td><td><span class="badge petrol">Petrol</span></td></tr>
+      <tr><td>Toyota</td><td>Fortuner</td><td>₹32,00,000</td><td>2022</td><td>Delhi</td><td>12 km/l</td><td><span class="badge diesel">Diesel</span></td></tr>
+      <tr><td>Skoda</td><td>Octavia</td><td>₹30,00,000</td><td>2021</td><td>Delhi</td><td>14 km/l</td><td><span class="badge petrol">Petrol</span></td></tr>
+      <tr><td>Mahindra</td><td>XUV700</td><td>₹21,00,000</td><td>2022</td><td>Chennai</td><td>14 km/l</td><td><span class="badge diesel">Diesel</span></td></tr>
+      <tr><td>Tata</td><td>Nexon EV</td><td>₹18,00,000</td><td>2023</td><td>Bangalore</td><td>0 km/l</td><td><span class="badge electric">Electric</span></td></tr>
+      <tr><td>MG</td><td>Hector</td><td>₹16,00,000</td><td>2022</td><td>Mumbai</td><td>15 km/l</td><td><span class="badge petrol">Petrol</span></td></tr>
+      <tr><td>Hyundai</td><td>Creta</td><td>₹15,00,000</td><td>2023</td><td>Pune</td><td>17 km/l</td><td><span class="badge petrol">Petrol</span></td></tr>
+      <tr><td>Kia</td><td>Seltos</td><td>₹14,00,000</td><td>2021</td><td>Delhi</td><td>16 km/l</td><td><span class="badge petrol">Petrol</span></td></tr>
+      <tr><td>Honda</td><td>City</td><td>₹12,00,000</td><td>2021</td><td>Mumbai</td><td>18 km/l</td><td><span class="badge petrol">Petrol</span></td></tr>
+      <tr><td>Volkswagen</td><td>Polo</td><td>₹9,00,000</td><td>2020</td><td>Pune</td><td>18 km/l</td><td><span class="badge petrol">Petrol</span></td></tr>
+      <tr><td>Maruti</td><td>Swift</td><td>₹7,00,000</td><td>2020</td><td>Delhi</td><td>22 km/l</td><td><span class="badge petrol">Petrol</span></td></tr>
+    </tbody>
+  </table>
+
+  <p class="footer">Generated using Python • Matplotlib • Seaborn • Pandas</p>
+
+</body>
+</html>
